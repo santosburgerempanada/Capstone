@@ -1,0 +1,7 @@
+extends: global-dia-6T3.yaml
+
+case:
+  name: global-dia-6T3-sinlim
+
+depots:
+  sin_limite_estacionamiento: true

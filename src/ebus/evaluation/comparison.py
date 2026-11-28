@@ -47,7 +47,7 @@ def tabla_de_resultados(instancia: str, carpeta: str | Path | None = None,
     filas = []
     for ruta in sorted(raiz.rglob("*.json")) if raiz.is_dir() else []:
         resumen = json.loads(ruta.read_text(encoding="utf-8"))
-        if resumen.get("instancia") != instancia:
+        if resumen.get("instancia") != instancia or "metodo" not in resumen:
             continue
         nombre = ruta.relative_to(raiz).with_suffix("").as_posix()
         exp = ruta.parent.relative_to(raiz).as_posix()

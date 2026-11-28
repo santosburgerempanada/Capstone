@@ -6,6 +6,7 @@ data:
 particion:
   nombre: centroide
   servicio: L
+  agencias: [RM]
   nivel: ruta
   objetivo_viajes: 500
   max_bloque_h: 3.0

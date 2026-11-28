@@ -122,25 +122,28 @@ def _numero(bus_id: str | None) -> int:
     return int(coincidencia.group(1)) if coincidencia else 0
 
 
-def _liberar_retornos_infactibles(sol: Solution, inst: Instance) -> tuple[bool, list[Trip]]:
-    cambio = False
+def _liberar_retornos_infactibles(sol: Solution, inst: Instance) -> tuple[list[TripChain], list[Trip]]:
+    corregidas: list[TripChain] = []
     quitados: list[Trip] = []
     if len(inst.depots) == 1:
-        return cambio, quitados
+        return corregidas, quitados
     cadenas: list[TripChain] = []
     for cadena in sol.chains:
         if not cadena.trips or retorno_factible(cadena, cadena.return_depot_id, inst):
             cadenas.append(cadena)
             continue
-        cambio = True
-        propia = cadena.copy()
-        propia.return_depot_id = propia.depot_id
-        recompute_soc(propia, inst)
-        resto, mas = quitar_hasta_factible([propia], len(propia.trips) - 1, inst)
-        cadenas += resto
+        resto, mas = _a_su_deposito(cadena, inst)
+        corregidas += resto
         quitados += mas
     sol.chains = cadenas
-    return cambio, quitados
+    return corregidas, quitados
+
+
+def _a_su_deposito(cadena: TripChain, inst: Instance) -> tuple[list[TripChain], list[Trip]]:
+    propia = cadena.copy()
+    propia.return_depot_id = propia.depot_id
+    recompute_soc(propia, inst)
+    return quitar_hasta_factible([propia], len(propia.trips) - 1, inst)
 
 
 def _cupos(sol: Solution, inst: Instance) -> dict[str, int]:
@@ -164,15 +167,18 @@ def cerrar_solucion(sol: Solution, pendientes: list[Trip], inst: Instance, time_
     cerrada = sol.copy()
     cerrada.unassigned = []
     pendientes = list(pendientes)
+    fijas: list[TripChain] = []
     for _ in range(len(cerrada.chains) + len(pendientes) + 1):
-        nuevas = _buses_nuevos(pendientes, cerrada, inst, time_limit_s)
-        siguiente = max((_numero(c.bus_id) for c in cerrada.chains), default=0) + 1
+        nuevas = _buses_nuevos(pendientes, Solution(chains=cerrada.chains + fijas), inst, time_limit_s)
+        siguiente = max((_numero(c.bus_id) for c in cerrada.chains + fijas), default=0) + 1
         for k, cadena in enumerate(nuevas):
             cadena.bus_id = f"B{siguiente + k:03d}"
         cerrada.chains.extend(nuevas)
         assign_return_depots(cerrada, inst)
-        cambio, pendientes = _liberar_retornos_infactibles(cerrada, inst)
-        if not cambio:
+        corregidas, pendientes = _liberar_retornos_infactibles(cerrada, inst)
+        fijas += corregidas
+        if not corregidas and not pendientes:
             break
+    cerrada.chains += fijas
     cerrada.cost = evaluate(cerrada, inst).total
     return cerrada

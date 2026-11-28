@@ -92,6 +92,13 @@ def depositos_de(cfg: dict, terminales: list[str]) -> list[Depot]:
     for terminal in terminales:
         if terminal not in ids:
             raise ValueError(f"El terminal {terminal!r} no está en {depots_file.name}: {sorted(ids)}")
+    extra = list(data.get("depositos_extra") or [])
+    for nombre in extra:
+        if nombre not in ids:
+            raise ValueError(f"data.depositos_extra: {nombre!r} no está en {depots_file.name}: {sorted(ids)}")
+    if len(set(extra)) != len(extra) or set(extra) & set(terminales):
+        raise ValueError(f"data.depositos_extra repite depósitos o incluye terminales con viajes: {extra}")
+    terminales = list(terminales) + extra
     por_id = {d.id: d for d in load_depots(depots_file, _ruta(_requerido(data, "charger_capacity_file", "data")))}
     seccion = cfg.get("depots") or {}
     general = seccion.get("capacidad_estacionamiento")
@@ -103,6 +110,11 @@ def depositos_de(cfg: dict, terminales: list[str]) -> list[Depot]:
     for nombre, valor in {"capacidad_estacionamiento": general, **excepciones}.items():
         if valor is not None and (not isinstance(valor, int) or valor < 1):
             raise ValueError(f"La capacidad de estacionamiento ({nombre}) debe ser un entero positivo: {valor!r}")
+    sin_limite = seccion.get("sin_limite_estacionamiento", False)
+    if not isinstance(sin_limite, bool):
+        raise ValueError(f"depots.sin_limite_estacionamiento debe ser true o false: {sin_limite!r}")
+    if sin_limite:
+        return [replace(por_id[ids[t]], capacity=None) for t in terminales]
     return [replace(por_id[ids[t]], capacity=excepciones.get(t, general)) for t in terminales]
 
 

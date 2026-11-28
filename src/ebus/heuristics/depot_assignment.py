@@ -85,8 +85,8 @@ def _repartir_retornos(sol: Solution, inst: Instance) -> None:
     por_bus = coo_matrix((np.ones(n * m), (np.repeat(np.arange(n), m), columnas)), shape=(n, n * m))
     por_deposito = coo_matrix((np.ones(n * m), (np.tile(np.arange(m), n), columnas)), shape=(m, n * m))
     lado_derecho = np.concatenate([np.ones(n), [salidas[d] for d in depositos]])
-    res = linprog(costo.ravel(), A_eq=vstack([por_bus, por_deposito]), b_eq=lado_derecho, bounds=(0, 1),
-                  method="highs-ds")
+    A_eq = vstack([por_bus, por_deposito]).tocsr()[:-1]
+    res = linprog(costo.ravel(), A_eq=A_eq, b_eq=lado_derecho[:-1], bounds=(0, 1), method="highs-ds")
     if res.status != 0:
         raise RuntimeError(f"No se pudo asignar los depósitos de retorno: {res.message}")
     x = res.x.reshape(n, m)

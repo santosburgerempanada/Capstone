@@ -1,0 +1,29 @@
+{
+  "instancia": "global-dia-indice2-B4713",
+  "instancia_original": "global-dia-indice2",
+  "fecha": "2026-11-25T15:46:36",
+  "codigo": {
+    "commit": "1729fda5c86fbbf0437d2291421dab263487d66c",
+    "cambios_sin_commitear": true
+  },
+  "flota": 4713,
+  "margen_deadheads": 0.03,
+  "indice": "producto",
+  "max_simultaneos": 3397,
+  "viajes_originales": 64502,
+  "viajes_quitados": 19086,
+  "viajes_que_quedan": 45416,
+  "punta_original": {
+    "viajes_simultaneos": 6601,
+    "hora": "08:00"
+  },
+  "punta_recortada": {
+    "viajes_simultaneos": 3397,
+    "hora": "08:56"
+  },
+  "archivos": {
+    "viajes": "data/processed/centroide/recortes/global-dia-indice2-B4713.csv",
+    "config": "config/instances/global-dia-indice2-B4713.yaml",
+    "quitados": "results/global-dia-indice2-B4713/quitados.csv"
+  }
+}

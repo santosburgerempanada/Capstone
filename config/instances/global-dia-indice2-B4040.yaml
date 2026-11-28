@@ -1,0 +1,7 @@
+extends: global-dia-indice2.yaml
+
+case:
+  name: global-dia-indice2-B4040
+
+data:
+  trips_file: data/processed/centroide/recortes/global-dia-indice2-B4040.csv

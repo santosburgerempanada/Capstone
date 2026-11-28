@@ -1,5 +1,0 @@
-extends: VN-dia.yaml
-
-alns:
-  operadores_destroy: [random, worst, similarity, vaciar_bus]
-  reinicio_mejor_cada: 0

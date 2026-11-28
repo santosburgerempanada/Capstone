@@ -16,10 +16,20 @@ def hhmm(s) -> str:
     return f"{s // 3600:02d}:{(s % 3600) // 60:02d}"
 
 
+def filtrar_agencias(trips: pd.DataFrame, routes: pd.DataFrame, agencias: list[str]) -> pd.DataFrame:
+    desconocidas = set(agencias) - set(routes.agency_id)
+    if desconocidas:
+        raise ValueError(f"Operadores que no están en routes.txt: {sorted(desconocidas)}")
+    rutas = routes.loc[routes.agency_id.isin(agencias), "route_id"]
+    return trips[trips.route_id.isin(rutas)]
+
+
 def cargar(cfg: dict):
     d = cfg["data"]
     gtfs = Path(d["gtfs_dir"])
     trips = pd.read_csv(gtfs / "trips.txt", dtype=str)
+    routes = pd.read_csv(gtfs / "routes.txt", dtype=str, usecols=["route_id", "agency_id"])
+    trips = filtrar_agencias(trips, routes, cfg["particion"]["agencias"])
     freqs = pd.read_csv(gtfs / "frequencies.txt", dtype={"trip_id": str, "headway_secs": int})
     stops = pd.read_csv(gtfs / "stops.txt", dtype={"stop_id": str},
                         usecols=["stop_id", "stop_lat", "stop_lon"])

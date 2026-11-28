@@ -1,9 +1,0 @@
-extends: ../default.yaml
-
-case:
-  name: toy
-
-data:
-  source: synthetic
-  synthetic:
-    kind: figure1

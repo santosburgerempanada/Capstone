@@ -131,3 +131,45 @@ def build_baseline_solution(inst: Instance) -> Solution:
     solution = Solution(chains=chains)
     assign_return_depots(solution, inst)
     return solution
+
+
+def replay_baseline_solution(inst: Instance, buses: list[tuple[str, list[str]]]) -> Solution:
+    por_id = {t.id: t for t in inst.trips}
+    bus_de: dict[str, tuple[int, int]] = {}
+    for b, (_, viajes) in enumerate(buses):
+        for pos, tid in enumerate(viajes):
+            if tid not in por_id:
+                raise ValueError(f"El viaje {tid} de la tabla no está en la instancia")
+            if tid in bus_de:
+                raise ValueError(f"El viaje {tid} aparece en más de un bus de la tabla")
+            bus_de[tid] = (b, pos)
+    faltan = [t.id for t in inst.trips if t.id not in bus_de]
+    if faltan:
+        raise ValueError(f"{len(faltan)} viajes de la instancia no están en la tabla (ej.: {faltan[:3]})")
+
+    trips_sorted = sorted(inst.trips, key=lambda t: (t.start_time, t.id))
+    abiertas: dict[int, TripChain] = {}
+    chains: list[TripChain] = []
+    ledger: dict[str, list[RechargeEvent]] = {}
+
+    for trip in trips_sorted:
+        b, pos = bus_de[trip.id]
+        bus_id = buses[b][0]
+        if pos == 0:
+            chain = _open_chain(trip, inst)
+            chain.bus_id = bus_id
+            abiertas[b] = chain
+            chains.append(chain)
+            continue
+        chain = abiertas.get(b)
+        if chain is None or chain.trips[-1].id != buses[b][1][pos - 1]:
+            raise ValueError(f"Los viajes del bus {bus_id} no están en orden cronológico (viaje {trip.id})")
+        result = _try_append(chain, trip, inst, ledger, _return_reserve(trip, inst))
+        if result is None:
+            raise ValueError(f"El viaje {trip.id} no cabe en el bus {bus_id} con la regla del baseline")
+        _, soc_before_trip, soc_after_trip, recharge = result
+        _commit_append(chain, trip, soc_before_trip, soc_after_trip, recharge, ledger)
+
+    solution = Solution(chains=chains)
+    assign_return_depots(solution, inst)
+    return solution

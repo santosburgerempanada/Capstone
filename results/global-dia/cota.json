@@ -1,0 +1,31 @@
+{
+  "instancia": "global-dia",
+  "fecha": "2026-11-13T18:11:19",
+  "config": "config/instances/global-dia.yaml",
+  "codigo": {
+    "commit": "eeac4be342c9d5a9a7ca79a2ca83754471435a6c",
+    "cambios_sin_commitear": false
+  },
+  "moneda": "USD",
+  "viajes": 64502,
+  "depositos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "viajes_simultaneos": {
+    "maximo": 6601,
+    "hora": "08:00"
+  },
+  "buses": 6637,
+  "costo": {
+    "total": 1847607.81,
+    "costo_fijo_buses": 1659250.0,
+    "energia": 188357.81
+  },
+  "energia_kwh": 1883578.14,
+  "precio_min_kwh": 0.1,
+  "tiempo_cota_flota_s": 2542.849
+}

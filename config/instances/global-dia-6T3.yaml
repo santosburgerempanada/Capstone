@@ -1,0 +1,10 @@
+extends: global-dia.yaml
+
+case:
+  name: global-dia-6T3
+
+data:
+  depots_file: data/escenarios/la_primavera/depots.csv
+  charger_capacity_file: data/escenarios/la_primavera/charger_capacity.csv
+  depositos_extra: [La Primavera]
+  deadhead_file: data/interim/deadhead_global-6T3.csv

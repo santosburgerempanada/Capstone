@@ -1,0 +1,115 @@
+{
+  "metodo": "baseline",
+  "instancia": "global-dia-indice2-B6060",
+  "experimento": null,
+  "fecha": "2026-11-25T04:35:38",
+  "corrida": {},
+  "config": "config/instances/global-dia-indice2-B6060.yaml",
+  "codigo": {
+    "commit": "1729fda5c86fbbf0437d2291421dab263487d66c",
+    "cambios_sin_commitear": true
+  },
+  "tiempo_computo_s": 3008.804,
+  "moneda": "USD",
+  "costo": {
+    "total": 1831055.38,
+    "costo_fijo_buses": 1513500.0,
+    "deadhead": 99490.31,
+    "carga_diurna": 41467.08,
+    "carga_nocturna": 176597.99
+  },
+  "buses": 6054,
+  "cota_inferior_buses": {
+    "viajes_simultaneos": 5214,
+    "hora": "08:00"
+  },
+  "viajes": {
+    "total": 60199,
+    "cubiertos": 60199,
+    "sin_asignar": 0
+  },
+  "viajes_por_bus": {
+    "1": 22,
+    "2": 56,
+    "3": 125,
+    "4": 168,
+    "5": 159,
+    "6": 254,
+    "7": 392,
+    "8": 619,
+    "9": 827,
+    "10": 846,
+    "11": 757,
+    "12": 625,
+    "13": 473,
+    "14": 288,
+    "15": 206,
+    "16": 116,
+    "17": 63,
+    "18": 39,
+    "19": 13,
+    "20": 3,
+    "21": 1,
+    "22": 1,
+    "23": 1
+  },
+  "cargas": 3842,
+  "depositos": [
+    {
+      "id": "1",
+      "plazas": 1200,
+      "cargadores": 150,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "2",
+      "plazas": 2394,
+      "cargadores": 180,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "3",
+      "plazas": 1805,
+      "cargadores": 120,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "4",
+      "plazas": 1200,
+      "cargadores": 100,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "5",
+      "plazas": 2073,
+      "cargadores": 150,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    }
+  ],
+  "violaciones": [],
+  "parametros": {
+    "horizonte": [
+      "02:48",
+      "30:56"
+    ],
+    "soc_min": 0.1,
+    "soc_inicial": 1.0,
+    "soc_max": 1.0,
+    "bateria_kwh": 350.0,
+    "consumo_viaje_kwh_km": 1.4,
+    "consumo_deadhead_kwh_km": 1.12,
+    "costo_por_bus": 250.0,
+    "costo_deadhead_por_km": 0.5,
+    "precio_nocturno_kwh": 0.1
+  }
+}

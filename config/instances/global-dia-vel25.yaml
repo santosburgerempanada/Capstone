@@ -1,0 +1,13 @@
+extends: global-dia.yaml
+
+case:
+  name: global-dia-vel25
+
+data:
+  deadhead_file: data/interim/deadhead_global-vel25.csv
+
+deadhead_estimation:
+  speed_kmh: 25
+
+depots:
+  sin_limite_estacionamiento: true

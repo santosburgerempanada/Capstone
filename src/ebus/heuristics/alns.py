@@ -36,6 +36,8 @@ class AlnsParams:
     seed: int = 42
     post_repair_time_limit_s: float = 30.0
     reinicio_mejor_cada: int | None = None
+    progreso_cada: int | None = None
+    guardado_parcial_cada: int | None = None
 
     @classmethod
     def desde_config(cls, alns_cfg: dict) -> AlnsParams:
@@ -47,6 +49,8 @@ class AlnsParams:
             weight_reset_every=alns_cfg["weight_reset_every"], seed=alns_cfg["seed"],
             post_repair_time_limit_s=alns_cfg["post_repair"]["time_limit_s"],
             reinicio_mejor_cada=alns_cfg.get("reinicio_mejor_cada"),
+            progreso_cada=alns_cfg.get("progreso_cada"),
+            guardado_parcial_cada=alns_cfg.get("guardado_parcial_cada"),
         )
 
 
@@ -154,8 +158,22 @@ class ResultadoAlns:
     costo_inicial: float
 
 
+def linea_de_progreso(fila: dict, total: int, transcurrido_s: float) -> str:
+    k = fila["iteracion"]
+    falta_s = transcurrido_s / k * (total - k)
+    return (f"[ALNS] iteración {k}/{total} ({100 * k / total:.1f} %) | mejor: {fila['buses_mejor']} buses, "
+            f"{fila['costo_mejor']:,.0f} | actual: {fila['costo_actual']:,.0f} | "
+            f"transcurrido {_hm(transcurrido_s)}, falta ~{_hm(falta_s)}")
+
+
+def _hm(segundos: float) -> str:
+    m = round(segundos / 60)
+    return f"{m // 60} h {m % 60:02d} min"
+
+
 def run_alns(initial: Solution, inst: Instance, alns_cfg: dict, iteraciones: int | None = None,
-             semilla: int | None = None) -> ResultadoAlns:
+             semilla: int | None = None,
+             guardar_parcial: Callable[[Solution, int], None] | None = None) -> ResultadoAlns:
     params = AlnsParams.desde_config(alns_cfg)
     if iteraciones is not None:
         params.max_iterations = iteraciones
@@ -205,10 +223,16 @@ def run_alns(initial: Solution, inst: Instance, alns_cfg: dict, iteraciones: int
             "buses_mejor": seguimiento["buses_mejor"],
             "temperatura": aceptacion.temperatura / params.accept_probability,
         })
+        k = len(historia)
+        if guardar_parcial and params.guardado_parcial_cada and k % params.guardado_parcial_cada == 0                 and memoria["mejor"] is not seguimiento.get("entregada"):
+            guardar_parcial(memoria["mejor"].solucion, k)
+            seguimiento["entregada"] = memoria["mejor"]
+        if params.progreso_cada and k % params.progreso_cada == 0:
+            print(linea_de_progreso(historia[-1], params.max_iterations, time.perf_counter() - inicio), flush=True)
 
+    inicio = time.perf_counter()
     ruleta = RuletaConReinicio(params.scores, 1 - params.reaction_factor, len(destroys), len(repairs),
                                params.weight_reset_every, registrar)
-    inicio = time.perf_counter()
     resultado = motor.iterate(EstadoAlns(inicial, inst), ruleta, aceptacion, MaxIterations(params.max_iterations))
     tiempo = time.perf_counter() - inicio
 

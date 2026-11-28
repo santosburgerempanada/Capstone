@@ -1,4 +1,0 @@
-extends: VN-dia-vaciar.yaml
-
-alns:
-  reinicio_mejor_cada: 500

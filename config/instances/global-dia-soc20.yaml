@@ -1,0 +1,10 @@
+extends: global-dia.yaml
+
+case:
+  name: global-dia-soc20
+
+battery:
+  soc_min: 0.20
+
+depots:
+  sin_limite_estacionamiento: true

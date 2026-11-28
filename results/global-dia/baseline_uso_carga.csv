@@ -1,0 +1,6 @@
+deposito,cargas,cargadores_limite,cargadores_max,minuto_cargadores_max,cargadores_uso,minutos_en_limite_cargadores,potencia_limite_kw,potencia_max_kw,minuto_potencia_max,potencia_uso,minutos_en_limite_potencia
+1,279,150,51,1287,0.34,0,27000.0,9180.0,1287,0.34,0
+2,457,180,99,1209,0.55,0,27000.0,17820.0,1209,0.66,0
+3,269,120,57,1208,0.475,0,27000.0,10260.0,1208,0.38,0
+4,385,100,66,1207,0.66,0,27000.0,11880.0,1207,0.44,0
+5,429,150,65,1197,0.43333333333333335,0,27000.0,11700.0,1197,0.43333333333333335,0

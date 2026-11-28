@@ -1,0 +1,3 @@
+corrida,metodo,experimento,costo_total,costo_fijo_buses,deadhead,carga_diurna,carga_nocturna,buses,cota_inferior_buses,violaciones,tiempo_computo_s,iteraciones,semilla,destroy_max,accept_probability,config,fecha,commit,mejora_vs_baseline_%
+E2-solo-red/base_s1,alns,E2-solo-red,1968831.09,1673500.0,77400.39,25307.76,192622.94,6694,6601,0,22262.951,15000.0,1.0,5.0,0.99,config\instances\global-dia-6T3-sinlim.yaml,2026-11-25T18:43:50,f61ec64,0.243
+baseline,baseline,,1973627.18,1676250.0,77413.5,28310.76,191652.92,6705,6601,0,2653.198,,,,,config\instances\global-dia-6T3-sinlim.yaml,2026-11-25T12:32:33,f61ec64,0.0

@@ -1,0 +1,7 @@
+extends: global-dia.yaml
+
+case:
+  name: global-dia-indice2
+
+flota_insuficiente:
+  indice: producto

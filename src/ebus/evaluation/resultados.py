@@ -10,7 +10,7 @@ import pandas as pd
 from ebus.evaluation.feasibility import check_solution
 from ebus.evaluation.metrics import depot_occupancy_profile, minutes_over_capacity, peak_concurrent_trips
 from ebus.model.cost import chain_deadhead_km, evaluate, soc_at_return
-from ebus.model.entities import Instance, Solution, all_recharge_events
+from ebus.model.entities import Instance, Solution, all_recharge_events, recharge_events
 
 RAIZ = Path(__file__).resolve().parents[3]
 
@@ -62,6 +62,33 @@ def tabla_de_buses(sol: Solution, inst: Instance) -> pd.DataFrame:
             "n_cargas": sum(1 for e in all_recharge_events(chain) if e.power_kw > 0),
         })
     return pd.DataFrame(filas)
+
+
+_COLUMNAS_CARGAS = ["bus_id", "segmento", "despues_del_viaje", "antes_del_viaje", "deposito", "inicio", "fin",
+                    "inicio_min", "fin_min", "potencia_kw", "energia_kwh"]
+
+
+def tabla_de_cargas(sol: Solution) -> pd.DataFrame:
+    filas = []
+    for chain in sol.chains:
+        for k in sorted(chain.recharges):
+            for e in recharge_events(chain, k):
+                if e.power_kw <= 0:
+                    continue
+                filas.append({
+                    "bus_id": chain.bus_id,
+                    "segmento": k,
+                    "despues_del_viaje": chain.trips[k - 1].id if k > 0 else "",
+                    "antes_del_viaje": chain.trips[k].id if k < len(chain.trips) else "",
+                    "deposito": e.depot_id,
+                    "inicio": _hhmm(e.start_time),
+                    "fin": _hhmm(e.end_time),
+                    "inicio_min": e.start_time,
+                    "fin_min": e.end_time,
+                    "potencia_kw": e.power_kw,
+                    "energia_kwh": round(e.power_kw * e.duration / 60, 3),
+                })
+    return pd.DataFrame(filas, columns=_COLUMNAS_CARGAS)
 
 
 def resumen_de_corrida(
@@ -138,6 +165,7 @@ def guardar_corrida(
     resumen = resumen_de_corrida(metodo, instancia, sol, inst, tiempo_s, cfg, config_path, corrida, experimento)
     ruta_json.write_text(json.dumps(resumen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tabla_de_buses(sol, inst).to_csv(ruta_csv, index=False)
+    tabla_de_cargas(sol).to_csv(carpeta / f"{base}_cargas.csv", index=False)
     return ruta_json, ruta_csv
 
 

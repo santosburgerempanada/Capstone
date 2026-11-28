@@ -1,0 +1,116 @@
+{
+  "metodo": "baseline",
+  "instancia": "global-dia-soc20",
+  "experimento": null,
+  "fecha": "2026-11-14T00:03:12",
+  "corrida": {},
+  "config": "config\\instances\\global-dia-soc20.yaml",
+  "codigo": {
+    "commit": "1565d4fa46b98447575f2c733bd4f5adae612073",
+    "cambios_sin_commitear": false
+  },
+  "tiempo_computo_s": 3437.547,
+  "moneda": "USD",
+  "costo": {
+    "total": 2158200.21,
+    "costo_fijo_buses": 1806250.0,
+    "deadhead": 110284.76,
+    "carga_diurna": 56291.52,
+    "carga_nocturna": 185373.93
+  },
+  "buses": 7225,
+  "cota_inferior_buses": {
+    "viajes_simultaneos": 6601,
+    "hora": "08:00"
+  },
+  "viajes": {
+    "total": 64502,
+    "cubiertos": 64502,
+    "sin_asignar": 0
+  },
+  "viajes_por_bus": {
+    "1": 43,
+    "2": 78,
+    "3": 171,
+    "4": 203,
+    "5": 357,
+    "6": 608,
+    "7": 844,
+    "8": 1074,
+    "9": 992,
+    "10": 847,
+    "11": 615,
+    "12": 479,
+    "13": 350,
+    "14": 234,
+    "15": 140,
+    "16": 94,
+    "17": 52,
+    "18": 27,
+    "19": 9,
+    "20": 5,
+    "21": 3
+  },
+  "cargas": 4023,
+  "depositos": [
+    {
+      "id": "1",
+      "plazas": 1200,
+      "cargadores": 150,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "2",
+      "plazas": 2394,
+      "cargadores": 180,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "3",
+      "plazas": 1805,
+      "cargadores": 120,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 0,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "4",
+      "plazas": 1200,
+      "cargadores": 100,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 303,
+      "minutos_del_horizonte": 1689
+    },
+    {
+      "id": "5",
+      "plazas": 2073,
+      "cargadores": 150,
+      "potencia_kw": 27000.0,
+      "minutos_con_mas_buses_que_plazas": 339,
+      "minutos_del_horizonte": 1689
+    }
+  ],
+  "violaciones": [
+    "Depósito 4: hasta 1254 buses estacionados a la vez (t=168) > capacidad de 1200 (303 minutos sobre la capacidad)",
+    "Depósito 5: hasta 2178 buses estacionados a la vez (t=168) > capacidad de 2073 (339 minutos sobre la capacidad)"
+  ],
+  "parametros": {
+    "horizonte": [
+      "02:48",
+      "30:56"
+    ],
+    "soc_min": 0.2,
+    "soc_inicial": 1.0,
+    "soc_max": 1.0,
+    "bateria_kwh": 350.0,
+    "consumo_viaje_kwh_km": 1.4,
+    "consumo_deadhead_kwh_km": 1.12,
+    "costo_por_bus": 250.0,
+    "costo_deadhead_por_km": 0.5,
+    "precio_nocturno_kwh": 0.1
+  }
+}

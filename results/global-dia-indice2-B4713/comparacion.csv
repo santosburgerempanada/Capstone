@@ -1,0 +1,3 @@
+corrida,metodo,experimento,costo_total,costo_fijo_buses,deadhead,carga_diurna,carga_nocturna,buses,cota_inferior_buses,violaciones,tiempo_computo_s,iteraciones,semilla,destroy_max,accept_probability,config,fecha,commit,mejora_vs_baseline_%
+E1-flota70-reanudado/base_s1,alns,E1-flota70-reanudado,1344733.75,1071500.0,94920.92,48296.52,130016.31,4286,3397,0,14182.53,7000.0,1.0,5.0,0.99,config/instances/global-dia-indice2-B4713.yaml,2026-11-25T23:04:53,1729fda,6.978
+baseline,baseline,,1445615.29,1165000.0,99449.65,50770.26,130395.38,4660,3397,0,2639.983,,,,,config/instances/global-dia-indice2-B4713.yaml,2026-11-25T16:30:41,1729fda,0.0

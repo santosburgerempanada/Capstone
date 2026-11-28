@@ -1,0 +1,10 @@
+extends: global-dia.yaml
+
+case:
+  name: global-dia-con18
+
+battery:
+  consumption_kwh_per_km: 1.8
+
+depots:
+  sin_limite_estacionamiento: true

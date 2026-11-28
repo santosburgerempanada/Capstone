@@ -1,6 +1,0 @@
-extends: VN-dia.yaml
-
-alns:
-  operadores_destroy: [random, worst, similarity]
-  operadores_repair: [greedy, regret]
-  reinicio_mejor_cada: 0

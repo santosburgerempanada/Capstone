@@ -25,6 +25,8 @@ depots:
   capacidad_estacionamiento: 1200
   capacidad_por_deposito:
     El Conquistador: 2394
+    Santa Rosa: 2073
+    Los Espinos: 1805
 
 network:
   horizon_start: null
@@ -39,3 +41,23 @@ costs:
   overnight_price_per_kwh: 0.10
   tou_prices: null
   peak_demand_charge: null
+
+importancia:
+  radio_alternativas_m: 300
+  buses_hora_alternativa_completa: 6
+  saturacion_alternativas: 2.0
+  reduccion_maxima: 0.9
+  radio_metro_m: 250
+  factor_metro: 1.5
+  factor_horario:
+    - {desde: "00:00", hasta: "05:00", factor: 0.3}
+    - {desde: "05:00", hasta: "06:00", factor: 0.7}
+    - {desde: "06:00", hasta: "09:00", factor: 1.5}
+    - {desde: "09:00", hasta: "17:00", factor: 1.0}
+    - {desde: "17:00", hasta: "20:00", factor: 1.5}
+    - {desde: "20:00", hasta: "22:00", factor: 0.8}
+    - {desde: "22:00", hasta: "24:00", factor: 0.5}
+
+flota_insuficiente:
+  margen_deadheads: 0.03
+  indice: armonica
